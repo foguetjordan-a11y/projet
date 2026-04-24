@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+  <title>Mortgage Repayment Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="header">
+      <h1>Mortgage Calculator</h1>
+      <button id="clearBtn" type="button">Clear All</button>
+    </header>
+
+    <form id="mortgageForm" novalidate>
+
+      <div class="form-group">
+        <label for="amount">Mortgage Amount</label>
+        <input id="amount" type="number" />
+        <small class="error">This field is required</small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="term">Mortgage Term (years)</label>
+          <input id="term" type="number" />
+          <small class="error">This field is required</small>
+        </div>
+
+        <div class="form-group">
+          <label for="rate">Interest Rate (%)</label>
+          <input id="rate" type="number" step="0.01" />
+          <small class="error">This field is required</small>
+        </div>
+      </div>
+
+      <div class="form-group radio-group">
+        <p>Mortgage Type</p>
+
+        <label>
+          <input type="radio" name="type" value="repayment" checked />
+          Repayment
+        </label>
+
+        <label>
+          <input type="radio" name="type" value="interest-only" />
+          Interest Only
+        </label>
+      </div>
+
+      <button type="submit" class="calculate-btn">
+        Calculate Repayments
+      </button>
+    </form>
+
+    <section id="emptyResults" class="results empty">
+      <h2>Results shown here</h2>
+      <p>
+        Complete the form and click “calculate repayments” to see what your
+        monthly repayments would be.
+      </p>
+    </section>
+
+    <section id="results" class="results hidden">
+      <h2>Your results</h2>
+
+      <div class="result-box">
+        <p>Your monthly repayments</p>
+        <h3 id="monthlyPayment">£0.00</h3>
+      </div>
+
+      <div class="result-box">
+        <p>Total you'll repay over the term</p>
+        <h4 id="totalPayment">£0.00</h4>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
